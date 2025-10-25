@@ -11,16 +11,6 @@ Each command has its own `-h/--help` flag.
 
 ## Commands
 
-### `version`
-
-Displays the FTS version
-
-```bash
-fts version
-```
-
----
-
 ### `open`
 
 Start a server and listen for incoming transfers.
