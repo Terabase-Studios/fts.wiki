@@ -24,7 +24,7 @@ python -m pip install fts-tool
 
 ---
 
-## Basic CLI usage:
+## Basic CLI usage
 
 Create a server to listen & receive files in `Downloads/fts` with a progress bar:
 
