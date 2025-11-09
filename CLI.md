@@ -103,3 +103,91 @@ fts alias ACTION [ARGS]
 * `NAME` — Alias name (required for `add`/`remove`)
 * `VALUE` — Alias value (required for `add`)
 * `TYPE` — One of `ip` or `dir` (required for `add`)
+
+---
+
+### `cache`
+
+Manage the FTS cache and related application data.
+
+```bash
+fts cache SUBCOMMAND [OPTIONS]
+```
+
+**Subcommands:**
+
+* `show` — Display the cache as a tree with file size and purpose
+* `backup` — Save a copy of the current cache
+* `restore` — Restore the cache from the last backup
+* `clean` — Perform cache cleanup at various levels
+
+---
+
+#### `cache show`
+
+Display the contents of the cache directory as an ASCII tree.
+Shows each file’s size and purpose for quick inspection.
+
+```bash
+fts cache show [OPTIONS]
+```
+
+**Options:**
+
+* `-y, --yes` — Skip confirmation prompts and warnings
+
+---
+
+#### `cache backup`
+
+Create a ZIP backup of the current cache inside `~/.fts/backup.zip`.
+
+```bash
+fts cache backup [OPTIONS]
+```
+
+**Options:**
+
+* `-y, --yes` — Skip confirmation prompts and overwrite existing backups
+
+---
+
+#### `cache restore`
+
+Restore the cache from the most recent backup.
+Copies the backup into a temporary folder, purges the existing cache,
+and unpacks the backup to the application directory.
+
+```bash
+fts cache restore [OPTIONS]
+```
+
+**Options:**
+
+* `-y, --yes` — Skip confirmation prompts and warnings
+
+---
+
+#### `cache clean`
+
+Perform staged cache cleanup at various levels of severity.
+
+```bash
+fts cache clean [OPTIONS]
+```
+
+**Options:**
+
+* `-y, --yes` — Skip confirmation prompts and warnings
+* `-l, --level LEVEL` — Specify cleanup depth (default: `clean`)
+
+**Levels:**
+
+* `clean` — Remove chats, seen IPs, and transfer logs
+* `clear` — Includes `clean` + removes debug logs, contacts, and muted users
+* `reset` — Includes `clear` + removes configuration files, aliases, and fingerprints
+* `purge` — Delete the entire `~/.fts` directory (all data, configs, cache)
+
+> [!CAUTION]
+> `purge` permanently removes all cache and backup data.   
+> Use only if you intend to completely remove fts before uninstalling with pip.
