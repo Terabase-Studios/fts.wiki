@@ -191,3 +191,82 @@ fts cache clean [OPTIONS]
 > [!CAUTION]
 > `purge` permanently removes all cache and backup data.   
 > Use only if you intend to completely remove fts before uninstalling with pip.
+
+---
+
+### `plugins`
+
+Manage TUI plugins for FTS. Plugins can extend or modify functionality and are signed to prevent malicious use.
+
+```bash
+fts plugins SUBCOMMAND [OPTIONS]
+```
+
+**Subcommands:**
+
+* `show` — Show all or a specific installed plugin
+* `install` — Install or update plugins
+* `upgrade` — Update all installed plugins
+* `uninstall` — Remove plugins
+
+---
+
+#### `plugins show`
+
+Show all installable plugins or detailed info about a specific, already installed plugin.
+
+```bash
+fts plugins show [OPTIONS]
+```
+
+**Options:**
+
+* `-p, --plugin PLUGIN` — Show detailed information for a specific installed plugin
+
+---
+
+#### `plugins install`
+
+Install one or more plugins, or update existing ones.
+
+```bash
+fts plugins install PLUGIN [PLUGIN ...]
+```
+
+**Arguments:**
+
+* `PLUGIN` — Name(s) of plugin(s) to install. Use `all` to install all available plugins.
+
+---
+
+#### `plugins upgrade`
+
+Update all installed plugins to their latest versions.
+
+```bash
+fts plugins upgrade [OPTIONS]
+```
+
+**Options:**
+
+* `-f, --force` — Reinstall all installed plugins, even if up to date
+
+>[!WARNING] 
+> Both upgrade and install update the plugin hashes. This makes any outdated plugins no longer compatible!
+---
+
+#### `plugins uninstall`
+
+Remove one or more installed plugins.
+
+```bash
+fts plugins uninstall PLUGIN [PLUGIN ...] [OPTIONS]
+```
+
+**Arguments:**
+
+* `PLUGIN` — Name(s) of plugin(s) to uninstall. Use `all` to uninstall all installed plugins.
+
+**Options:**
+
+* `-a, --all` — Remove plugin-generated files from cache.
