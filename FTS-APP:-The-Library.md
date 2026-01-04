@@ -1,7 +1,3 @@
-Absolutely! Based on your style and formatting, here’s a polished, user-friendly **FTS Library documentation** draft for your README or Wiki:
-
----
-
 ## **FTS Library**
 
 FTS includes a **Library system** to organize, share, and download files within your local environment for the FTSA-App. The library allows you to manage your own collection of files and access other users’ libraries on the network.
